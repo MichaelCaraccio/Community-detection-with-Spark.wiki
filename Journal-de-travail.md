@@ -1,5 +1,11 @@
 # Journal de travail
 
+## 01.03.2015
+
+* Connexion au cluster
+* Téléchargement de spark
+* Lecture du quick guide : https://spark.apache.org/docs/latest/quick-start.html
+
 ## 25.02.2015
 * Premier essaie avec l'API Streaming de Twitter
 * J'ai préféré l'utilisation de Tweepy par rapport aux autres API
