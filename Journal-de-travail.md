@@ -1,5 +1,205 @@
 # Journal de travail
 
+## 10.03.2015
+
+### **Exemple plus simple**
+Exemple repris de : http://spark.apache.org/docs/1.2.1/quick-start.html
+
+#### Fichier SBT
+```
+ name := "ScalaTwitterStreaming"
+ 
+ version := "1.0"
+ 
+ scalaVersion := "2.10.4"
+ 
+ libraryDependencies += "org.apache.spark" %% "spark-core" % "1.2.1"
+ 
+ libraryDependencies += "org.apache.spark" % "spark-streaming_2.10" % "1.2.1"    
+ 
+ libraryDependencies += "org.apache.spark" % "spark-streaming-twitter_2.10" % "1.2.1"
+```
+
+#### Fichier Scala
+```Scala
+ /* SimpleApp.scala */
+ import org.apache.spark.SparkContext
+ import org.apache.spark.SparkContext._
+ import org.apache.spark.SparkConf
+ 
+ object ScalaTwitterStreaming {
+   def main(args: Array[String]) {
+     val logFile = "/home/mcaraccio/spark-1.2.1-bin-hadoop2.4/README.md" // Should be some file on your system
+     val conf = new SparkConf().setAppName("Simple Application")
+     val sc = new SparkContext(conf)
+     val logData = sc.textFile(logFile, 2).cache()
+     val numAs = logData.filter(line => line.contains("a")).count()
+     val numBs = logData.filter(line => line.contains("b")).count()
+     println("Lines with a: %s, Lines with b: %s".format(numAs, numBs))
+   }
+ }
+```
+
+#### Je soumet le programme à Spark
+```
+ ../../spark-1.2.1-bin-hadoop2.4/bin/spark-submit \
+   --class "ScalaTwitterStreaming" \
+   --master local[4] \
+   target/scala-2.10/scalatwitterstreaming_2.10-1.0.jar
+```
+
+#### Résultat
+```
+Lines with a: 60, Lines with b: 29
+```
+
+### Exemple TwitterPopularTags
+#### ScalaTwitterStreaming.scala
+```Scala
+ package org.apache.spark.examples.streaming
+ 
+ import org.apache.spark.streaming.{Seconds, StreamingContext}
+ import StreamingContext._
+ import org.apache.spark.SparkContext._
+ import org.apache.spark.streaming.twitter._
+ import org.apache.spark.SparkConf
+ import org.apache.spark.streaming.StreamingContext._
+ 
+ import org.apache.spark.streaming.Seconds
+ import org.apache.spark.streaming.StreamingContext
+ 
+ import twitter4j.TwitterFactory
+ import twitter4j.auth.AccessToken
+ 
+ /**
+  * Calculates popular hashtags (topics) over sliding 10 and 60 second windows from a Twitter
+  * stream. The stream is instantiated with credentials and optionally filters supplied by the
+  * command line arguments.
+  *
+  * Run this on your local machine as
+  *
+  */
+ object ScalaTwitterStreaming {
+   def main(args: Array[String]) {
+    
+     val filters = args
+     // Set the system properties so that Twitter4j library used by twitter stream
+     // can use them to generat OAuth credentials
+     System.setProperty("twitter4j.oauth.consumerKey", "MCrQfOAttGZnIIkrqZ4lQA9gr")
+     System.setProperty("twitter4j.oauth.consumerSecret", "5NnYhhGdfyqOE4pIXXdYkploCybQMzFJiQejZssK4a3mNdkCoa")
+     System.setProperty("twitter4j.oauth.accessToken", "237197078-6zwzHsuB3VY3psD5873hhU3KQ1lSVQlOXyBhDqpG")
+     System.setProperty("twitter4j.oauth.accessTokenSecret", "UIMZ1aD06DObpKI741zC8wHZF8jkj1bh02Lqfl5cQ76Pl")
+ 
+     val sparkConf = new SparkConf().setMaster("local[4]").setAppName("ScalaTwitterStreaming")
+     val ssc = new StreamingContext(sparkConf, Seconds(10))
+     val stream = TwitterUtils.createStream(ssc, None)
+ 
+     val hashTags = stream.flatMap(status => status.getText.split(" ").filter(_.startsWith("#")))
+       
+     val topCounts60 = hashTags.map((_, 1)).reduceByKeyAndWindow(_ + _, Seconds(60))
+                      .map{case (topic, count) => (count, topic)}
+                      .transform(_.sortByKey(false))
+ 
+     val topCounts10 = hashTags.map((_, 1)).reduceByKeyAndWindow(_ + _, Seconds(10))
+                      .map{case (topic, count) => (count, topic)}
+                      .transform(_.sortByKey(false))
+ 
+ 
+     // Print popular hashtags
+     topCounts60.foreachRDD(rdd => {
+       val topList = rdd.take(10)
+       println("\nPopular topics in last 60 seconds (%s total):".format(rdd.count()))
+       topList.foreach{case (count, tag) => println("%s (%s tweets)".format(tag, count))}
+     })
+ 
+     topCounts10.foreachRDD(rdd => {
+       val topList = rdd.take(10)
+       println("\nPopular topics in last 10 seconds (%s total):".format(rdd.count()))
+       topList.foreach{case (count, tag) => println("%s (%s tweets)".format(tag, count))}
+     })
+ 
+     ssc.start()
+     ssc.awaitTermination()
+   }
+ }
+```
+
+#### build.sdt
+```
+ name := "ScalaTwitterStreaming"
+ 
+ version := "1.0"
+ 
+ scalaVersion := "2.10.4"
+ 
+ libraryDependencies += "org.apache.spark" %% "spark-core" % "1.2.1"
+ 
+ libraryDependencies += "org.apache.spark" %% "spark-streaming" % "1.2.1"
+ 
+ libraryDependencies += "org.apache.spark" % "spark-mllib_2.10" % "1.2.1"
+ 
+ libraryDependencies += "org.apache.spark" % "spark-streaming_2.10" % "1.2.1"    
+ 
+ libraryDependencies += "org.apache.spark" % "spark-streaming-twitter_2.10" % "1.2.1"
+ 
+ libraryDependencies += "org.twitter4j" % "twitter4j-stream" % "3.0.3"
+ 
+ libraryDependencies += "org.twitter4j" % "twitter4j-core" % "3.0.3"
+ 
+ //mainClass in (Compile, packageBin) := Some("ScalaTwitterStreaming.main")
+ 
+ //mainClass in (Compile, run) := Some("ScalaTwitterStreaming.main")
+```
+
+#### Execution locale
+```
+sbt run
+```
+#### REPONSE
+```
+ Popular topics in last 60 seconds (580 total):
+ #KCA (14 tweets)
+ #BJPFooledHindus4Vote (9 tweets)
+ #كأس_الملك (4 tweets)
+ #TFB (4 tweets)
+ #VoteDebbyRyan (4 tweets)
+ #VoteGrantGustin (4 tweets)
+ #Deals (3 tweets)
+ #followme (3 tweets)
+ #Suriye (3 tweets)
+ #butteredup (3 tweets)
+```
+
+Par contre il y a un problème quand je lance l’application sur Spark avec la commande suivante :
+```
+ ../../spark-1.2.1-bin-hadoop2.4/bin/spark-submit \
+   --class "ScalaTwitterStreaming" \
+   --master local[4] \
+   /home/mcaraccio/TB_2015/ScalaTwitterStreaming/target/scala-2.10/scalatwitterstreaming_2.10-1.0.jar
+```
+
+#### Erreur obtenu
+```
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/spark/streaming/twitter/TwitterUtils$
+at ScalaTwitterStreaming$.main(ScalaTwitterStreaming.scala:35)
+at ScalaTwitterStreaming.main(ScalaTwitterStreaming.scala)
+at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.lang.reflect.Method.invoke(Method.java:606)
+at org.apache.spark.deploy.SparkSubmit$.launch(SparkSubmit.scala:358)
+at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:75)
+at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.lang.ClassNotFoundException: org.apache.spark.streaming.twitter.TwitterUtils$
+at java.net.URLClassLoader$1.run(URLClassLoader.java:366)
+at java.net.URLClassLoader$1.run(URLClassLoader.java:355)
+at java.security.AccessController.doPrivileged(Native Method)
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:354)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:425)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:358)
+... 9 more
+```
+
 ## 09.03.2015
 
 - Demande d’installation de Scala et SBT sur le cluster.
