@@ -41,15 +41,15 @@ Exemple repris de : http://spark.apache.org/docs/1.2.1/quick-start.html
 ```
 
 #### Je soumet le programme à Spark
-```
+```Bash
  ../../spark-1.2.1-bin-hadoop2.4/bin/spark-submit \
    --class "ScalaTwitterStreaming" \
    --master local[4] \
    target/scala-2.10/scalatwitterstreaming_2.10-1.0.jar
 ```
 
-#### Résultat
-```
+#### Résultat --> OK
+```Bash
 Lines with a: 60, Lines with b: 29
 ```
 
@@ -125,7 +125,7 @@ Lines with a: 60, Lines with b: 29
 ```
 
 #### build.sdt
-```
+```Bash
  name := "ScalaTwitterStreaming"
  
  version := "1.0"
@@ -152,11 +152,11 @@ Lines with a: 60, Lines with b: 29
 ```
 
 #### Execution locale
-```
+```Bash
 sbt run
 ```
-#### REPONSE
-```
+#### Résultat --> OK
+```Bash
  Popular topics in last 60 seconds (580 total):
  #KCA (14 tweets)
  #BJPFooledHindus4Vote (9 tweets)
@@ -171,7 +171,7 @@ sbt run
 ```
 
 Par contre il y a un problème quand je lance l’application sur Spark avec la commande suivante :
-```
+```Bash
  ../../spark-1.2.1-bin-hadoop2.4/bin/spark-submit \
    --class "ScalaTwitterStreaming" \
    --master local[4] \
@@ -179,7 +179,7 @@ Par contre il y a un problème quand je lance l’application sur Spark avec la 
 ```
 
 #### Erreur obtenu
-```
+```Bash
 Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/spark/streaming/twitter/TwitterUtils$
 at ScalaTwitterStreaming$.main(ScalaTwitterStreaming.scala:35)
 at ScalaTwitterStreaming.main(ScalaTwitterStreaming.scala)
