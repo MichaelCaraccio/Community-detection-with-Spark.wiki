@@ -1,5 +1,42 @@
 # Journal de travail
 
+## 11.03.2015
+
+Après de multiples et infructueux essaies concernant le faite de lancer un jobs plus complexe sur Spark, j'ai enfin trouvé la solution.
+
+###Voici la solution
+Vu le problème que le compilateur me renvoyait, j'ai remarqué qu'il manquait des dépendances à mon jar. J'ai donc utilisé la commande **sbt assembly** qui est un plugin à SBT et qui permet de "Deploy fat JARs" en intégrant au jar toutes les dépendances.
+
+Lien : https://github.com/sbt/sbt-assembly
+
+J'ai du créer dans le dossier **project** un fichier **assembly.sbt** contenant les informations suivantes:
+```Scala
+addSbtPlugin("com.eed3si9n" % "sbt-assembly" % "0.13.0")
+```
+Puis j'ai modifié le fichier build.sbt de la façon suivante: 
+```Bash
+name := "ScalaTwitterStreaming"
+
+version := "1.0"
+
+scalaVersion := "2.10.4"
+
+libraryDependencies ++= Seq(
+  "org.apache.spark" %% "spark-core"              % "1.2.1" % "provided",
+  "org.apache.spark" %% "spark-streaming"         % "1.2.1" % "provided",
+  "org.apache.spark" %% "spark-streaming-twitter" % "1.2.1")
+
+libraryDependencies += "org.twitter4j" % "twitter4j-stream" % "3.0.3"
+
+libraryDependencies += "org.twitter4j" % "twitter4j-core" % "3.0.3"
+```
+
+Le package spark-streaming-twitter n'est pas "provided" comme les packages spark-streaming et spark-core. Il va donc l'inclure dans le jar. Car les méthodes manquantes, c'est-à-dire TwitterUtils, font partie du package spark-streaming-twitter.
+
+J'ai ensuite exécuté la commande suite pour lancer le job:
+```Bash
+../../spark-1.2.1-bin-hadoop2.4/bin/spark-submit   --class "ScalaTwitterStreaming"   --master local[4]   /home/mcaraccio/TB_2015/ScalaTwitterStreaming/target/scala-2.10/ScalaTwitterStreaming-assembly-1.0.jar 
+```
 ## 10.03.2015
 
 ### **Exemple plus simple**
@@ -40,7 +77,7 @@ Exemple repris de : http://spark.apache.org/docs/1.2.1/quick-start.html
  }
 ```
 
-#### Je soumet le programme à Spark
+#### Je soumets le programme à Spark
 ```Bash
  ../../spark-1.2.1-bin-hadoop2.4/bin/spark-submit \
    --class "ScalaTwitterStreaming" \
