@@ -1,5 +1,19 @@
 # Journal de travail
 
+## 16.03.2015
+
+Lecture d'une très bonne documentation concernant Spark : https://www.gitbook.com/book/databricks/databricks-spark-knowledge-base/details
+
+### Connecter Spark à Cassandra
+Documentation : https://github.com/datastax/spark-cassandra-connector
+
+Liste des ports de connexion à Spark : https://spark.apache.org/docs/1.0.1/spark-standalone.html
+
+Pour utiliser les artefacts spark-cassandra-connector, il faut ajouter dans le sbt du projet le lien suivant:
+```Scala
+libraryDependencies += "com.datastax.spark" %% "spark-cassandra-connector" % "1.2.0-alpha3"
+```
+
 ## 11.03.2015
 
 Après de multiples et infructueux essaies concernant le faite de lancer un jobs plus complexe sur Spark, j'ai enfin trouvé la solution.
