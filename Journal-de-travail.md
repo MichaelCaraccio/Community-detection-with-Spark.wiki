@@ -1,5 +1,28 @@
 # Journal de travail
 
+## 23.03.2015
+Maintenant que tout est installé, je vais tester mes anciennes applications.
+Quelques modifications sont tout de même nécessaire:
+
+```Bash
+# built.sbt
+libraryDependencies ++= Seq(
+  "org.apache.spark" %% "spark-core"              % "1.3.0" % "provided",
+  "org.apache.spark" %% "spark-streaming"         % "1.3.0" % "provided",
+  "org.apache.spark" %% "spark-streaming-twitter" % "1.2.0")
+```
+
+```Bash
+sbt clean
+sbt compile
+sbt assembly
+```
+
+Execution du script
+```Bash
+../../../spark-1.3.0-bin-hadoop2.4/bin/spark-submit   --class "ScalaTwitterStreaming"   --master local[4]   /home/cassandra/TB_2015/scala/ScalaTwitterStreaming/target/scala-2.10/ScalaTwitterStreaming-assembly-1.0.jar
+```
+
 ## 22.03.2015
 J'ai reçu les accès à la nouvelle machine virtuelle. Donc j'ai passé mon après-midi à réinstaller les différents package:
 
@@ -29,6 +52,8 @@ echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.lis
 sudo apt-get update
 sudo apt-get install sbt
 ```
+### Installation de Spark
+J'ai téléchargé la toute dernière version de Spark (1.3.0)
 ## 16.03.2015
 
 Lecture d'une très bonne documentation concernant Spark : https://www.gitbook.com/book/databricks/databricks-spark-knowledge-base/details
