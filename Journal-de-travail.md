@@ -1,5 +1,34 @@
 # Journal de travail
 
+## 22.03.2015
+J'ai reçu les accès à la nouvelle machine virtuelle. Donc j'ai passé mon après-midi à réinstaller les différents package:
+
+### Installation Cassandra
+Documentation officielle:
+http://www.datastax.com/documentation/cassandra/2.1/cassandra/install/installDeb\_t.html
+### Installation de JNA
+http://www.datastax.com/documentation/cassandra/2.0/cassandra/install/installJnaDeb.html
+### Installation de Git
+```Bash
+sudo apt-get install git
+```
+### Installation de Scala
+Téléchargement de l’archive sur le site officiel
+```Bash
+sudo mv scala/ /usr/local/share/
+```
+Modification du bash profile
+```Bash
+export SCALA_HOME=/usr/local/share/scala
+PATH=$PATH:$SCALA_HOME/bin
+```
+### Installation de SBT
+http://www.scala-sbt.org/release/tutorial/Installing-sbt-on-Linux.html
+```Bash
+echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
+sudo apt-get update
+sudo apt-get install sbt
+```
 ## 16.03.2015
 
 Lecture d'une très bonne documentation concernant Spark : https://www.gitbook.com/book/databricks/databricks-spark-knowledge-base/details
