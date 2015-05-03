@@ -1,5 +1,36 @@
 # Journal de travail
 
+## 28.04.2015 -> 04.05.2015
+
+Rédaction du rapport et clean des projets GitHub
+
+## 27.04.2015
+
+J'ai toutes les informations concernant l'émetteur et le destinataire des tweets. J'arrive a tout stocker dans la base de données. Juste un problème avec l'API REST de Twitter, elle a une limit de requetes (180 pour 15mn) donc je dépasse largement cette limite.
+
+Après discussion avec M.Ghorbel, je stocke uniquement le user name du destinataire, sans essayer de saisir ses informations personnes (risque que le nom de l'utilisateur soit mal orthographier)
+
+## 20.04.2015
+
+Option supplémentaire demandé par M.Ghorbel, je dois récupérer les échanges entre personnes, stocker ces informations.
+
+Penser à parser le tweet pour récupérer le nom de l'utilisateur.
+
+## 13.04.2015
+
+J'arrive à utiliser le SparkStreaming ainsi que la sauvegarde sur Cassandra.. C'était pas de la tarte.
+Beaucoup de lecture cette semaine pour tenter de résoudre ce problème.
+
+## 06.04.2015
+
+La version 1.3.0 met en péril les applications deja programmée. En effet, le spark-cassandra-connector ne fonctionne plus. Je repasse à la version 1.2.0
+
+Mise à jour de Twitter4J. Je modifie la base de données et agrandi le nombre de champs que je vais enregistrer dans la base de données.
+
+## 30.03.2015
+
+Création du premier Spark-Cassandra-Connector, j'ai créer la base de données de test et j'effectue des tests de lecture avec le SparkContext. Ca a l'air de fonctionner mais j'ai des problèmes avec le SparkStreaming.
+
 ## 23.03.2015
 Maintenant que tout est installé, je vais tester mes anciennes applications.
 Quelques modifications sont tout de même nécessaire:
