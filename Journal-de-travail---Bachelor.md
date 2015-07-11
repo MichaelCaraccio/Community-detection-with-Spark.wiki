@@ -1,3 +1,130 @@
+# JUILLET 2015
+
+# 11.07.2015
+# 09.07.2015
+# 05.07.2015
+# 04.07.2015
+# 03.07.2015
+
+# JUIN 2015
+
+# 26.06.2015
+# 24.06.2015
+# 22.06.2015
+# 21.06.2015
+# 16.06.2015
+# 15.06.2015
+# 11.06.2015
+# 10.06.2015
+# 09.06.2015
+# 08.06.2015
+# 05.06.2015
+# 04.06.2015
+# 03.06.2015
+# 02.06.2015
+# 01.06.2015
+
+# MAI 2015
+
+# 29.05.2015
+# 28.05.2015
+
+# 27.05.2015
+
+# Etude de Graphx
+
+Quelques exemple sympathique sur le calcul de distance et analyse de communauté:
+
+
+## Cours sur Graphx
+**Très bien** http://ampcamp.berkeley.edu/big-data-mini-course/graph-analytics-with-graphx.html	
+
+http://kukuruku.co/hub/algorithms/social-network-analysis-spark-graphx
+
+**Très bien** https://databricks-training.s3.amazonaws.com/slides/graphx@sparksummit_2014-07.pdf 	
+
+## Cours sur Spark
+http://ampcamp.berkeley.edu/big-data-mini-course/realtime-processing-with-spark-streaming.html
+
+## Triangles counting
+http://in.bgu.ac.il/en/engn/ise/dmbi2014/Documents/Large-scale%20Machine%20Learning%20with%20GraphLab.pdf
+
+# Algorithmes pour la détection de communauté
+
+## Triangle-Counting
+Inclus dans Graphx
+
+## K-core Decomposition
+https://github.com/ankurdave/spark/blob/vldb/graphx/src/main/scala/org/apache/spark/graphx/lib/KCoreFast.scala
+
+## K-Truss
+
+# Algorithmes analyse de graphes
+
+## Calcul de distances
+http://edutechwiki.unige.ch/fr/Clustering_et_classification_hi%C3%A9rarchique_en_text_mining
+
+## Centralisé, degré, etc
+http://fr.wikipedia.org/wiki/Analyse_des_r%C3%A9seaux_sociaux
+
+## Segmenting Audience with KMeans and Voronoi Diagram using Spark and MLlib
+https://chimpler.wordpress.com/2014/07/11/segmenting-audience-with-kmeans-and-voronoi-diagram-using-spark-and-mllib/
+
+## Machine learning and Data Mining - Association Analysis with Python
+http://aimotion.blogspot.ch/2013/01/machine-learning-and-data-mining.html
+
+## Créer un graph a partir de RDD
+// Assume the SparkContext has already been constructed
+val sc: SparkContext
+// Create an RDD for the vertices
+val users: RDD[(VertexId, (String, String))] =
+  sc.parallelize(Array((3L, ("rxin", "student")), (7L, ("jgonzal", "postdoc")),
+                       (5L, ("franklin", "prof")), (2L, ("istoica", "prof"))))
+// Create an RDD for edges
+val relationships: RDD[Edge[String]] =
+  sc.parallelize(Array(Edge(3L, 7L, "collab"),    Edge(5L, 3L, "advisor"),
+                       Edge(2L, 5L, "colleague"), Edge(5L, 7L, "pi")))
+// Define a default user in case there are relationship with missing user
+val defaultUser = ("John Doe", "Missing")
+// Build the initial Graph
+val graph = Graph(users, relationships, defaultUser)
+
+
+
+# 26.05.2015
+
+## Description de l’algorithme
+
+1. Accumulation des tweets possédant uniquement le symbole @
+2. Lorsqu’un tweet est récupérer:
+	2.1. Sauvegarder la communication entre deux personnes (Cassandra)
+	2.2. Chaque utilisateur devient un NOEUD
+	2.3. L’arret entre deux utilisateurs regroupes le nombre de communication bidirectionnel ainsi
+
+Une communauté est définie :
+- Par le nombre de messages entre utilisateurs
+- Ratio de messages entre utilisateur
+- Sujet de conversation (Le topic)
+
+LE TOPIC
+- Celui-ci peut évoluer selon un threshold entre le top 5 des mots du topic en comparaison avec le nouveau mot. Ainsi on regarde si le mot fait partie du sujet ou si il est sujet d’un nouveau topic.
+
+A FAIRE :
+- Planning
+- Cahier des charges
+- Programme de test graph
+	- Ne pas oublier de cacher : Caching and Uncaching
+
+
+Lien vers le devblog de databricks
+https://databricks.com/blog/category/developer
+
+
+Liens:
+http://ampcamp.berkeley.edu/big-data-mini-course/graph-analytics-with-graphx.html
+https://spark.apache.org/docs/latest/graphx-programming-guide.html
+
+
 # 22.05.2015
 ## A faire
 Mettre des exemples de tweets intéressants.
