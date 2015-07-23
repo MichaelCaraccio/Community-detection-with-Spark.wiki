@@ -1,8 +1,7 @@
+# Attention
 L'installation suivante concerne uniquement les machines Ubuntu 64bits
 
-***
-
-# Installation du serveur web
+# 1. Installation du serveur web
 _Source : http://doc.ubuntu-fr.org/installer_un_serveur_debian_
 
 Loguez-vous en root pour les manipulations suivantes :
@@ -61,25 +60,38 @@ nano /etc/apache2/mods-enabled/php5.conf
 ```
 
 
-4. PHP-DRIVER
-Ca ne fonctionne toujours pas, donc je me dirige vers le driver de Datastax (qui était bien évidemment le choix le plus logique)
-4.1 Installation des prerecquis comme indiquer sur leur page
-4.2 Important : installation des drivers c c++ : http://downloads.datastax.com/cpp-driver/ubuntu/14.04/
-—> sudo wget -r http://downloads.datastax.com/cpp-driver/ubuntu/14.04/
-—> sudo dpkg -i *.deb
+# 2. Installation du driver - PHP-DRIVER
+_source : https://github.com/datastax/php-driver_
 
-installation des dépendances (https://github.com/datastax/php-driver/blob/master/ext/README.md)
-—> sudo apt-get install g++ make cmake libuv-dev libssl-dev libgmp-dev php5 php5-dev openssl libpcre3-dev
+## 2.1 Installation des prerecquis
+_source: https://github.com/datastax/php-driver/blob/master/ext/README.md_
 
-installation de git
-—> sudo apt-get install git
+### 2.1.1 Installation des drivers c c++ : http://downloads.datastax.com/cpp-driver/ubuntu/14.04/
+```bash
+sudo wget -r http://downloads.datastax.com/cpp-driver/ubuntu/14.04/
+sudo dpkg -i *.deb
+```
 
-echo -e "; DataStax PHP Driver\nextension=cassandra.so" >> `php --ini | grep "Loaded Configuration" | sed -e "s|.*:\s*||"`
+### 2.1.2 Installation des dépendances
+```bash
+sudo apt-get install g++ make cmake libuv-dev libssl-dev libgmp-dev php5 php5-dev openssl libpcre3-dev
+```
+### 2.1.3 Installation de git
+```bash
+sudo apt-get install git
+```
 
+## 2.2 Installation de php-driver
+```bash
+git clone https://github.com/datastax/php-driver.git
+cd php-driver
+sudo pecl install ext/package.xml
 
-4.3 Installation de php-driver
-—> cd php-driver/
-—> sudo pecl install ext/package.xml
-—> sudo nano /etc/php5/apache2/php.ini
-—> ajout de : extension=cassandra.so dans la section dynamique extension
-—> sudo service apache2 restart
+# Activer Cassandra dans php.ini
+sudo nano /etc/php5/apache2/php.ini
+# Ajout de : extension=cassandra.so dans la section dynamique extension
+sudo service apache2 restart
+```
+
+# Fin
+L'installation est maintenant terminée, vous pouvez vous rendre sur votre serveur sur le port 80 pour contempler votre site web.
