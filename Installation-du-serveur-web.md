@@ -1,7 +1,7 @@
 # Attention
 L'installation suivante concerne uniquement les machines Ubuntu 64bits
 
-# 1. Installation du serveur web
+## 1. Installation du serveur web
 _Source : http://doc.ubuntu-fr.org/installer_un_serveur_debian_
 
 Loguez-vous en root pour les manipulations suivantes :
@@ -60,28 +60,30 @@ nano /etc/apache2/mods-enabled/php5.conf
 ```
 
 
-# 2. Installation du driver - PHP-DRIVER
+## 2. Installation du driver - PHP-DRIVER
 _source : https://github.com/datastax/php-driver_
 
-## 2.1 Installation des prerecquis
+### 2.1 Installation des prerecquis
 _source: https://github.com/datastax/php-driver/blob/master/ext/README.md_
 
-### 2.1.1 Installation des drivers c c++ : http://downloads.datastax.com/cpp-driver/ubuntu/14.04/
+#### 2.1.1 Installation des drivers c / c++ : 
+_source : http://downloads.datastax.com/cpp-driver/ubuntu/14.04/_
+
 ```bash
 sudo wget -r http://downloads.datastax.com/cpp-driver/ubuntu/14.04/
 sudo dpkg -i *.deb
 ```
 
-### 2.1.2 Installation des dépendances
+#### 2.1.2 Installation des dépendances
 ```bash
 sudo apt-get install g++ make cmake libuv-dev libssl-dev libgmp-dev php5 php5-dev openssl libpcre3-dev
 ```
-### 2.1.3 Installation de git
+#### 2.1.3 Installation de git
 ```bash
 sudo apt-get install git
 ```
 
-## 2.2 Installation de php-driver
+### 2.2 Installation de php-driver
 ```bash
 git clone https://github.com/datastax/php-driver.git
 cd php-driver
@@ -93,5 +95,5 @@ sudo nano /etc/php5/apache2/php.ini
 sudo service apache2 restart
 ```
 
-# Fin
+## Fin
 L'installation est maintenant terminée, vous pouvez vous rendre sur votre serveur sur le port 80 pour contempler votre site web.
